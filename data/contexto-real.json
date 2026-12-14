@@ -1,0 +1,67 @@
+[
+  {
+    "id": "amplitude-mg",
+    "rotulo": "Amplitude térmica em MG no mesmo dia",
+    "valor": 40,
+    "exibicao": "16°C a 40°C",
+    "periodo": "12/12/2026",
+    "fonte": {
+      "nome": "INMET — Instituto Nacional de Meteorologia (avisos)",
+      "publicadoEm": "12/12/2026",
+      "verificadoEm": "12/12/2026",
+      "url": "https://portal.inmet.gov.br/"
+    }
+  },
+  {
+    "id": "alerta-vermelho",
+    "rotulo": "Alerta vermelho de onda de calor no Norte de Minas",
+    "valor": 14,
+    "exibicao": "até seg. 14/12",
+    "periodo": "vigente em 12/12/2026 até 14/12/2026",
+    "fonte": {
+      "nome": "INMET — Instituto Nacional de Meteorologia (avisos)",
+      "publicadoEm": "12/12/2026",
+      "verificadoEm": "12/12/2026",
+      "url": "https://portal.inmet.gov.br/"
+    }
+  },
+  {
+    "id": "bh",
+    "rotulo": "Belo Horizonte: calor de dia, pancada forte à tarde",
+    "valor": 34,
+    "exibicao": "32–34°C + pancada",
+    "periodo": "fim de semana 12–14/12/2026",
+    "fonte": {
+      "nome": "INMET — Instituto Nacional de Meteorologia (avisos)",
+      "publicadoEm": "12/12/2026",
+      "verificadoEm": "12/12/2026",
+      "url": "https://portal.inmet.gov.br/"
+    }
+  },
+  {
+    "id": "acumulado",
+    "rotulo": "Acumulados previstos em várias regiões (sáb–dom)",
+    "valor": 60,
+    "exibicao": "acima de 60 mm",
+    "periodo": "13–14/12/2026",
+    "fonte": {
+      "nome": "Defesa Civil de Minas Gerais (avisos)",
+      "publicadoEm": "12/12/2026",
+      "verificadoEm": "12/12/2026",
+      "url": "https://www.defesacivil.mg.gov.br/"
+    }
+  },
+  {
+    "id": "tempestade",
+    "rotulo": "Aviso de tempestade: chuva, vento e granizo",
+    "valor": 30,
+    "exibicao": "20–30 mm/h · 40–60 km/h · granizo",
+    "periodo": "a partir de 13/12/2026",
+    "fonte": {
+      "nome": "Defesa Civil de Minas Gerais (avisos)",
+      "publicadoEm": "12/12/2026",
+      "verificadoEm": "12/12/2026",
+      "url": "https://www.defesacivil.mg.gov.br/"
+    }
+  }
+]

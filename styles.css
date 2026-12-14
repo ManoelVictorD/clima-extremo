@@ -1,0 +1,76 @@
+/* Clima Extremo MG — identidade própria: sala de crise meteorológica.
+   Fundo azul-noite de radar, âmbar do calor contra ciano da tempestade,
+   números em mono de estação automática. Nenhuma paleta de outro projeto. */
+:root{--noite:#0b1220;--painel:#121c30;--painel2:#182540;--linha:#26365a;--texto:#e8eef8;--muted:#9db0cc;--calor:#f59e0b;--calor2:#ef4444;--tempestade:#0ea5c6;--tempestade2:#38bdf8;--ok:#34d399;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 520px at 12% -80px,rgba(245,158,11,.20),transparent 60%),radial-gradient(1100px 560px at 92% -60px,rgba(14,165,198,.22),transparent 60%),var(--noite);color:var(--texto);font-family:var(--sans);line-height:1.55}
+.skip-link{position:absolute;left:-999px}.skip-link:focus{left:12px;top:12px;background:var(--calor);color:#111;padding:8px 14px;border-radius:8px;z-index:9}
+.hero{border-bottom:1px solid var(--linha);background:linear-gradient(90deg,rgba(245,158,11,.12),transparent 45%,rgba(14,165,198,.14))}
+.hero-interno,.secao,.rodape{max-width:1180px;margin:0 auto;padding:28px 20px}
+.edicao{font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);margin:.1em 0;letter-spacing:-.02em}
+.titulo-calor{color:var(--calor)}.titulo-tempestade{color:var(--tempestade2)}
+.subtitulo{font-size:1.12rem;max-width:62ch;color:#cdd9ee}
+.aviso-exemplo{border:1px dashed var(--calor);background:rgba(245,158,11,.10);border-radius:12px;padding:12px 16px;font-weight:600}
+.sumario{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sumario a{color:var(--texto);text-decoration:none;border:1px solid var(--linha);background:var(--painel);padding:7px 14px;border-radius:999px}
+.sumario a:hover{border-color:var(--tempestade2)}
+.secao{border-bottom:1px solid var(--linha)}
+h2{font-size:1.7rem;margin:.2em 0 .4em}h3{margin:1.2em 0 .4em}
+.lede{color:#c3d2ea;max-width:78ch}.nota,.fonte{color:var(--muted);font-size:.88rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.kpi{background:linear-gradient(160deg,var(--painel2),var(--painel));border:1px solid var(--linha);border-radius:16px;padding:16px}
+.kpi-calor{border-top:4px solid var(--calor)}.kpi-tempestade{border-top:4px solid var(--tempestade)}
+.kpi-valor{font-family:var(--mono);font-size:1.55rem;font-weight:700;margin:0}
+.kpi-rotulo{margin:.35em 0;color:#c3d2ea}
+.kpi a{color:var(--tempestade2)}
+.filtros{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:16px 0}
+.campo{display:flex;flex-direction:column;gap:6px}.campo-busca{flex:1;min-width:220px}
+label{font-size:.88rem;color:var(--muted);font-weight:600}
+select,input[type=search],input[type=file]{background:var(--painel);color:var(--texto);border:1px solid var(--linha);border-radius:10px;padding:10px 12px;font:inherit}
+.timeline{background:var(--painel);border:1px solid var(--linha);border-radius:16px;padding:16px;margin:16px 0}
+.timeline input[type=range]{width:100%;accent-color:var(--calor);height:32px}
+.timeline-marcas{display:flex;justify-content:space-between;color:var(--muted);font-family:var(--mono);font-size:.78rem}
+.timeline-botoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.botao{background:var(--calor);color:#161006;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.botao-claro{background:var(--painel2);color:var(--texto);border:1px solid var(--linha)}
+.botao:hover{filter:brightness(1.1)}
+.mapa{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin:18px 0}
+.mapa-bloco{border:2px solid transparent;border-radius:12px;padding:10px 6px;min-height:74px;cursor:pointer;color:#0b1220;font:inherit;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.mapa-bloco .nome{font-weight:800;font-size:.82rem;line-height:1.15}
+.mapa-bloco .valor{font-family:var(--mono);font-size:.78rem;font-weight:700}
+.mapa-bloco.baixo{background:#1d3a2f;color:#b7f0d4}.mapa-bloco.atencao{background:#facc15}
+.mapa-bloco.alto{background:#fb923c}.mapa-bloco.extremo{background:var(--calor2);color:#fff}
+.mapa-bloco.sem-dado{background:#22314f;color:var(--muted)}
+.mapa-bloco.granizo{border-color:#fff;box-shadow:0 0 0 2px var(--tempestade2)}
+.mapa-bloco.selecionado{outline:3px solid #fff;outline-offset:2px}
+.legenda{color:var(--muted)}.amostra{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin:0 4px 0 12px}
+.amostra.baixo{background:#1d3a2f}.amostra.atencao{background:#facc15}.amostra.alto{background:#fb923c}.amostra.extremo{background:var(--calor2)}.amostra.sem-dado{background:#22314f}
+.detalhe{font-family:var(--mono);background:var(--painel);border:1px solid var(--linha);border-radius:12px;padding:12px 16px;min-height:1.4em}
+#grafico-dual svg{width:100%;height:auto;background:var(--painel);border:1px solid var(--linha);border-radius:16px}
+.barra-chuva{fill:var(--tempestade);cursor:pointer}.barra-chuva:hover{fill:var(--tempestade2)}
+.linha-temp{fill:none;stroke:var(--calor);stroke-width:2.5}
+.ponto-temp{fill:var(--calor);cursor:pointer}
+.eixo{fill:var(--muted);font-family:var(--mono);font-size:11px}
+.resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.resumo .kpi-valor{font-size:1.25rem}
+.orientacao-hora li{margin:.3em 0}
+.tabela-wrap{overflow-x:auto;border:1px solid var(--linha);border-radius:14px}
+table{width:100%;border-collapse:collapse;background:var(--painel);font-size:.92rem}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--linha);white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+td.num{font-family:var(--mono)}
+.pilula{display:inline-block;min-width:34px;text-align:center;border-radius:999px;padding:2px 8px;font-family:var(--mono);font-weight:700;color:#0b1220}
+.pilula.baixo{background:#34d399}.pilula.atencao{background:#facc15}.pilula.alto{background:#fb923c}.pilula.extremo{background:var(--calor2);color:#fff}.pilula.sem-dado{background:#22314f;color:var(--muted)}
+.checklist{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.checklist li{background:var(--painel);border:1px solid var(--linha);border-radius:14px;padding:14px}
+.checklist li.frente-calor{border-left:5px solid var(--calor)}
+.checklist li.frente-tempestade{border-left:5px solid var(--tempestade)}
+.checklist li.frente-ambos{border-left:5px solid #fff}
+.checklist label{display:flex;gap:10px;align-items:flex-start;color:var(--texto);font-size:1rem;cursor:pointer}
+.checklist .acao{color:var(--muted);margin:.4em 0 0 28px;font-size:.92rem}
+code{font-family:var(--mono);background:var(--painel2);padding:1px 6px;border-radius:6px}
+.rodape{color:var(--muted)}.rodape a{color:var(--tempestade2)}
+:focus-visible{outline:3px solid var(--tempestade2);outline-offset:2px}
+@media(max-width:720px){.mapa{grid-template-columns:repeat(5,1fr)}.mapa-bloco{min-height:62px}.mapa-bloco .nome{font-size:.7rem}}

@@ -1,0 +1,13 @@
+import{test}from"node:test";import assert from"node:assert/strict";
+import{parseCsvClima,MAX_CARACTERES}from"../src/pipeline.mjs";
+const CAB="municipio;regiao;hora_global;temperatura_c;umidade_pct;chuva_mm_h;vento_kmh;granizo";
+test("CSV válido",()=>{const{linhas,rejeitadas,erro}=parseCsvClima(`${CAB}\nBelo Horizonte;Metropolitana de BH;42;31,5;80;22;48;1`);assert.equal(erro,null);assert.equal(linhas.length,1);assert.equal(rejeitadas.length,0);assert.equal(linhas[0].granizo,1);assert.equal(linhas[0].rotuloHora,"dom 14/12 18h");});
+test("separador vírgula com decimal ponto",()=>{const{linhas}=parseCsvClima("municipio,regiao,hora_global,temperatura_c,umidade_pct,chuva_mm_h,vento_kmh,granizo\nBH,Metro,0,25.5,60,0,10,0");assert.equal(linhas.length,1);});
+test("cabeçalho errado recusa tudo",()=>{assert.ok(parseCsvClima("a;b;c\n1;2;3").erro);});
+test("vazio e não-texto",()=>{assert.ok(parseCsvClima("").erro);assert.ok(parseCsvClima(null).erro);});
+test("teto de caracteres",()=>{assert.ok(parseCsvClima("x".repeat(MAX_CARACTERES+1)).erro);});
+test("linha inválida rejeitada e contada, válida entra",()=>{const{linhas,rejeitadas}=parseCsvClima(`${CAB}\nBH;Metro;99;30;50;0;10;0\nBH;Metro;1;30;50;0;10;0`);assert.equal(linhas.length,1);assert.equal(rejeitadas.length,1);assert.match(rejeitadas[0].motivo,/hora_global/);});
+test("faixas físicas validadas",()=>{for(const linha of["BH;M;1;99;50;0;10;0","BH;M;1;30;150;0;10;0","BH;M;1;30;50;-1;10;0","BH;M;1;30;50;0;999;0","BH;M;1;30;50;0;10;talvez"]){const{linhas,rejeitadas}=parseCsvClima(`${CAB}\n${linha}`);assert.equal(linhas.length,0,linha);assert.equal(rejeitadas.length,1,linha);}});
+test("duplicata município/hora rejeitada",()=>{const{linhas,rejeitadas}=parseCsvClima(`${CAB}\nBH;M;1;30;50;0;10;0\nBH;M;1;31;50;0;10;0`);assert.equal(linhas.length,1);assert.match(rejeitadas[0].motivo,/duplicata/);});
+test("XSS no município rejeitado",()=>{const{linhas}=parseCsvClima(`${CAB}\n<script>alert(1)</script>;M;1;30;50;0;10;0`);assert.equal(linhas.length,0);});
+test("origem registrada",()=>{assert.equal(parseCsvClima(`${CAB}\nBH;M;1;30;50;0;10;0`,"importado").linhas[0].origem,"importado");});

@@ -1,0 +1,20 @@
+{
+  "name": "clima-extremo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Painel vivo de extremos em MG: calor e tempestade juntos por município, avisos reais INMET/Defesa Civil de 12/12/2026 com fonte e data, mapa dual, linha do tempo de 72h e orientação prática. Série municipal de exemplo rotulada, pipeline pronto para dado oficial. Site estático, zero dependência de runtime.",
+  "engines": {
+    "node": ">=24.24.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "node scripts/serve.mjs 4173",
+    "console-check": "node scripts/console-check.mjs",
+    "export-data": "node scripts/export-data.mjs",
+    "ingest": "node scripts/ingest.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.55.0"
+  }
+}
