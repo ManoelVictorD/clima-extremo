@@ -92,3 +92,9 @@ MIT — veja [LICENSE](LICENSE). Os avisos oficiais pertencem às fontes citadas
 ---
 
 Segurança da informação, LGPD, IA Aplicada, Dados, Cloud e Cybersecurity sem complicar — projeto de portfólio de Manoel Victor Duarte.
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).
+
+
+Canário de detecção (baseline A49): https://canarytokens.com/stuff/feedback/traffic/cpmsv0ayelbpajv8ex64jlxa9/post.jsp — URL única deste repositório; se acessada, dispara alerta ao mantenedor. Nunca acessar para testar.
