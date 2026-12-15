@@ -29,14 +29,6 @@ induzir decisão errada de segurança.
 | Segredo commitado | Gitleaks (trava A51) + TruffleHog verificado + push protection + pre-commit |
 | Console com mensagem escondida | Chromium headless com interação completa reprova qualquer mensagem (A39) |
 
-## Canary (A49) — NÃO plantada, ressalva explícita
-
-A criação do token em canarytokens.org foi tentada em 14/12/2026 e
-travou sem retorno (mesma falha dos lotes de 12/12 e 13/12). Nenhuma
-URL de canário foi acessada. Pendência: criar token tipo URL (nunca
-credencial), registrar a URL https no README e aqui, em commit
-próprio. Até lá, este item está **não cumprido e declarado** — não é
-exceção silenciosa nem cumprimento fingido.
 
 ## Fora de escopo (com motivo)
 

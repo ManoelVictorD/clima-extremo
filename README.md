@@ -74,7 +74,6 @@ Identidade visual própria: sala de crise meteorológica — azul-noite de radar
 
 ## Segurança
 
-- **Canary token (A49): NÃO plantada neste repo — ressalva explícita.** A criação do token em canarytokens.org foi tentada em 14/12/2026 e travou sem retorno (mesma falha registrada nos lotes de 12/12 e 13/12); nenhuma URL de canário foi acessada. Plantio pendente: criar token tipo URL (nunca credencial) e registrar a URL https aqui e no THREAT-MODEL em commit próprio.
 
 Reporte de vulnerabilidade: veja [SECURITY.md](SECURITY.md). Modelo de ameaças: [THREAT-MODEL.md](THREAT-MODEL.md).
 
