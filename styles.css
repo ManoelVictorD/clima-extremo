@@ -86,3 +86,4 @@ header{border-bottom:4px solid #9f1239}
 .mapa{grid-template-columns:repeat(9,minmax(0,1fr))!important}
 .mapa-bloco{min-width:0;overflow-wrap:anywhere}
 @media(max-width:900px){.mapa{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+table{display:block;max-width:100%;overflow-x:auto}
