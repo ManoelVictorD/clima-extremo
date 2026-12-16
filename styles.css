@@ -74,3 +74,15 @@ code{font-family:var(--mono);background:var(--painel2);padding:1px 6px;border-ra
 .rodape{color:var(--muted)}.rodape a{color:var(--tempestade2)}
 :focus-visible{outline:3px solid var(--tempestade2);outline-offset:2px}
 @media(max-width:720px){.mapa{grid-template-columns:repeat(5,1fr)}.mapa-bloco{min-height:62px}.mapa-bloco .nome{font-size:.7rem}}
+
+/* Personalidade onda 3 (16/12/2026): alerta climático — direção própria, fora do esqueleto repetido. */
+body{background-image:repeating-linear-gradient(45deg,#9f123910 0 10px,transparent 10px 20px)}
+h1,h2{font-family:inherit;letter-spacing:-.02em}
+section,article,.card,.cartao{border-radius:8px}
+button,.botao{border-radius:8px}
+header{border-bottom:4px solid #9f1239}
+.mapa-bloco{max-width:100%;box-sizing:border-box}
+@media (max-width:900px){.mapa-grade,.mapa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))!important}}
+.mapa{grid-template-columns:repeat(9,minmax(0,1fr))!important}
+.mapa-bloco{min-width:0;overflow-wrap:anywhere}
+@media(max-width:900px){.mapa{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
