@@ -6,8 +6,9 @@ import{agregadosHora,enriquecer,filtrar,formatarDecimal,gerarCsv,gerarJson,naHor
 import{parseCsvClima}from"./pipeline.mjs";
 
 // Frame-buster (Pages sem header frame-ancestors).
-if(window.top!==window.self){try{window.top.location=window.self.location;}catch{document.body.textContent="Conteúdo bloqueado em frame de terceiro.";}}
+if(window.top!==window.self){try{window.top.location.href=window.self.location.href;}catch{document.body.textContent="Conteúdo bloqueado em frame de terceiro.";}}
 
+/** @param {string} id @returns {any} */
 const $=id=>document.getElementById(id);
 const el=(tag,classe,texto)=>{const n=document.createElement(tag);if(classe)n.className=classe;if(texto!==undefined)n.textContent=texto;return n;};
 
@@ -71,9 +72,9 @@ function renderizarMapa(){
     const bloco=el("button",`mapa-bloco ${n.classe}${l?.granizo?" granizo":""}${pos.nome===municipioFoco?" selecionado":""}`);
     bloco.type="button";
     bloco.style.gridColumn=String(pos.x+1);bloco.style.gridRow=String(pos.y+1);
-    bloco.setAttribute("aria-label",l?`${pos.nome}: índice ${score} (${n.rotulo}), ${formatarDecimal(l.temperaturaC)}°C, chuva ${formatarDecimal(l.chuvaMmH)} mm/h${l.granizo?", com granizo":""}`:`${pos.nome}: sem dado nesta hora`);
+    const detalheAcessivel=el("span","sr-only",l?` — índice ${score} (${n.rotulo})${l.granizo?", com granizo":""}`:" — sem dado nesta hora");
     bloco.append(el("span","nome",pos.nome),
-      el("span","valor",l?`${formatarDecimal(l.temperaturaC,0)}°C · ${formatarDecimal(l.chuvaMmH,0)}mm/h`:"sem dado"));
+      el("span","valor",l?`${formatarDecimal(l.temperaturaC,0)}°C · ${formatarDecimal(l.chuvaMmH,0)}mm/h`:"sem dado"),detalheAcessivel);
     bloco.addEventListener("click",()=>{
       municipioFoco=pos.nome;$("filtro-municipio").value=pos.nome;renderizarTudo();
       $("mapa-detalhe").textContent=l?detalheHora(l):`${pos.nome}: sem dado nesta hora no recorte.`;
@@ -171,7 +172,7 @@ function renderizarChecklist(){
 }
 function atualizarProgresso(){
   const caixas=[...document.querySelectorAll("#checklist input")];
-  const feitas=caixas.filter(c=>c.checked).length;
+  const feitas=caixas.filter(c=>/** @type {any} */(c).checked).length;
   $("checklist-progresso").textContent=`${feitas} de ${caixas.length} preparações marcadas nesta sessão (nada é enviado).`;
 }
 function renderizarFontes(){
@@ -192,10 +193,10 @@ function ligarEventos(){
   $("filtro-regiao").addEventListener("change",renderizarTudo);
   $("filtro-camada").addEventListener("change",renderizarMapa);
   $("filtro-busca").addEventListener("input",renderizarTudo);
-  $("filtro-municipio").addEventListener("change",e=>{municipioFoco=e.target.value;renderizarTudo();});
-  $("linha-tempo").addEventListener("input",e=>{horaAtual=Number(e.target.value);renderizarMapa();renderizarGrafico();});
+  $("filtro-municipio").addEventListener("change",e=>{municipioFoco=/** @type {any} */(e.target).value;renderizarTudo();});
+  $("linha-tempo").addEventListener("input",e=>{horaAtual=Number(/** @type {any} */(e.target).value);renderizarMapa();renderizarGrafico();});
   document.querySelectorAll("[data-hora]").forEach(b=>b.addEventListener("click",()=>{
-    horaAtual=Number(b.dataset.hora);renderizarTudo();
+    horaAtual=Number(/** @type {any} */(b).dataset.hora);renderizarTudo();
   }));
   $("botao-play").addEventListener("click",()=>{
     if(tocando){clearInterval(tocando);tocando=null;$("botao-play").textContent="▶ Reproduzir 72h";return;}
@@ -206,7 +207,7 @@ function ligarEventos(){
     },220);
   });
   $("importar-csv").addEventListener("change",async e=>{
-    const arquivo=e.target.files?.[0];if(!arquivo)return;
+    const arquivo=/** @type {any} */(e.target).files?.[0];if(!arquivo)return;
     const{ linhas:novas,rejeitadas,erro}=parseCsvClima(await arquivo.text(),"importado");
     if(erro||novas.length===0){
       $("importacao-status").textContent=`Importação recusada: ${erro??"nenhuma linha válida"} (${rejeitadas.length} rejeitadas). Dados anteriores mantidos.`;
@@ -223,3 +224,7 @@ function ligarEventos(){
   $("exportar-json").addEventListener("click",()=>baixar("clima-extremo-recorte.json",gerarJson(recorte()),"application/json"));
 }
 preencherFiltros();renderizarChecklist();renderizarFontes();ligarEventos();renderizarTudo();
+
+// Estado carregando (A95): inicialização concluída — remove o skeleton
+// inicial do HTML (sem ele, a tela nunca fica presa em "Carregando…").
+document.querySelector('[data-estado="carregando"]')?.remove();

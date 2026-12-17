@@ -40,7 +40,7 @@ select,input[type=search],input[type=file]{background:var(--painel);color:var(--
 .mapa-bloco .nome{font-weight:800;font-size:.82rem;line-height:1.15}
 .mapa-bloco .valor{font-family:var(--mono);font-size:.78rem;font-weight:700}
 .mapa-bloco.baixo{background:#1d3a2f;color:#b7f0d4}.mapa-bloco.atencao{background:#facc15}
-.mapa-bloco.alto{background:#fb923c}.mapa-bloco.extremo{background:var(--calor2);color:#fff}
+.mapa-bloco.alto{background:#fb923c}.mapa-bloco.extremo{background:#b91c1c;color:#fff}
 .mapa-bloco.sem-dado{background:#22314f;color:var(--muted)}
 .mapa-bloco.granizo{border-color:#fff;box-shadow:0 0 0 2px var(--tempestade2)}
 .mapa-bloco.selecionado{outline:3px solid #fff;outline-offset:2px}
@@ -62,7 +62,7 @@ th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
 th{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
 td.num{font-family:var(--mono)}
 .pilula{display:inline-block;min-width:34px;text-align:center;border-radius:999px;padding:2px 8px;font-family:var(--mono);font-weight:700;color:#0b1220}
-.pilula.baixo{background:#34d399}.pilula.atencao{background:#facc15}.pilula.alto{background:#fb923c}.pilula.extremo{background:var(--calor2);color:#fff}.pilula.sem-dado{background:#22314f;color:var(--muted)}
+.pilula.baixo{background:#34d399}.pilula.atencao{background:#facc15}.pilula.alto{background:#fb923c}.pilula.extremo{background:#b91c1c;color:#fff}.pilula.sem-dado{background:#22314f;color:var(--muted)}
 .checklist{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .checklist li{background:var(--painel);border:1px solid var(--linha);border-radius:14px;padding:14px}
 .checklist li.frente-calor{border-left:5px solid var(--calor)}
@@ -89,3 +89,12 @@ header{border-bottom:4px solid #9f1239}
 table{display:block;max-width:100%;overflow-x:auto}
 section,article,main{max-width:100%;overflow-x:auto}
 *{min-width:0}
+
+/* Estado carregando (A95): skeleton inicial sem layout shift, removido
+   pela inicialização; respeita prefers-reduced-motion. */
+.estado-carregando{display:flex;align-items:center;gap:.75rem;padding:1rem;font:inherit}
+.estado-carregando__skeleton{display:inline-block;width:7rem;height:1rem;border-radius:.35rem;background:currentColor;opacity:.18;animation:estado-carregando-pulso 1.2s ease-in-out infinite}
+@keyframes estado-carregando-pulso{50%{opacity:.38}}
+@media (prefers-reduced-motion:reduce){.estado-carregando__skeleton{animation:none}}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
