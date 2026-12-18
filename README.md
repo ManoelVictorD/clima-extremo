@@ -97,3 +97,12 @@ Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-
 
 
 Canário de detecção (baseline A49): https://canarytokens.com/stuff/feedback/traffic/cpmsv0ayelbpajv8ex64jlxa9/post.jsp — URL única deste repositório; se acessada, dispara alerta ao mantenedor. Nunca acessar para testar.
+
+## Como usar
+
+```bash
+npm ci --ignore-scripts
+npm run serve
+```
+
+Testes: rode a suíte do repositório antes de qualquer mudança (comando no `package.json`/CI). Contribuição: veja `CONTRIBUTING.md`.

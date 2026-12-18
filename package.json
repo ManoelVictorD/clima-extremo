@@ -16,7 +16,10 @@
     "test:coverage": "node --experimental-test-coverage --test-coverage-include='src/analytics.mjs' --test-coverage-include='src/pipeline.mjs' --test-coverage-include='src/data.mjs' --test-coverage-lines=100 --test-coverage-branches=81 --test-coverage-functions=97 --test tests/*.test.js",
     "test:mutation": "stryker run",
     "test:visual-qa": "node scripts/visual-qa.mjs",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "teclado-check": "node scripts/teclado-check.mjs",
+    "format-check": "node scripts/format-check.mjs",
+    "lint": "node scripts/lint-real.mjs"
   },
   "devDependencies": {
     "@stryker-mutator/core": "^10.1.1",
