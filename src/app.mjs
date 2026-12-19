@@ -64,6 +64,11 @@ function renderizarMapa(){
   const extras=[...porNome.keys()].filter(n=>!conhecidos.includes(n)).sort();
   const ordem=[...MUNICIPIOS_EXEMPLO.map(m=>({nome:m.municipio,x:m.x,y:m.y})),
     ...extras.map((nome,i)=>({nome,x:i%9,y:9+Math.floor(i/9)}))];
+  // Tela estreita: a grade geográfica de 9 colunas espremia e sobrepõe os
+  // blocos (auditoria 2026-12-19). Mantém a ordem norte-sul/oeste-leste,
+  // mas deixa o fluxo da grade empilhar em 3 a 4 colunas legíveis.
+  const estreito=window.matchMedia("(max-width: 900px)").matches;
+  if(estreito)ordem.sort((a,b)=>a.y-b.y||a.x-b.x);
   for(const pos of ordem){
     const l=porNome.get(pos.nome);
     if(!l&&extras.length===0&&recorte().length&&!recorte().some(r=>r.municipio===pos.nome))continue;
@@ -71,7 +76,7 @@ function renderizarMapa(){
     const n=nivel(score);
     const bloco=el("button",`mapa-bloco ${n.classe}${l?.granizo?" granizo":""}${pos.nome===municipioFoco?" selecionado":""}`);
     bloco.type="button";
-    bloco.style.gridColumn=String(pos.x+1);bloco.style.gridRow=String(pos.y+1);
+    if(!estreito){bloco.style.gridColumn=String(pos.x+1);bloco.style.gridRow=String(pos.y+1);}
     const detalheAcessivel=el("span","sr-only",l?` — índice ${score} (${n.rotulo})${l.granizo?", com granizo":""}`:" — sem dado nesta hora");
     bloco.append(el("span","nome",pos.nome),
       el("span","valor",l?`${formatarDecimal(l.temperaturaC,0)}°C · ${formatarDecimal(l.chuvaMmH,0)}mm/h`:"sem dado"),detalheAcessivel);
@@ -190,6 +195,7 @@ function baixar(nome,conteudo,tipo){
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function ligarEventos(){
+  window.matchMedia("(max-width: 900px)").addEventListener("change",renderizarMapa);
   $("filtro-regiao").addEventListener("change",renderizarTudo);
   $("filtro-camada").addEventListener("change",renderizarMapa);
   $("filtro-busca").addEventListener("input",renderizarTudo);

@@ -36,3 +36,12 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 | AUD-01 Design/personalidade | PASSA | Motivo próprio (alerta climático) na folha de contato 02; vizinhos nomeados em `docs/DESIGN.md` com diferenciação de motivo/composição/cabeçalho; sem hero gradiente genérico nem emoji-iconografia como estrutura. |
 | AUD-03 UX/responsivo | PASSA | Roteiro nos 3 viewports (carga, foco de teclado, rolagem e retorno): desktop: HTTP 200, 52 elementos interativos, foco de teclado em A:Avisos reais, overflow 0px, erros de console 0; tablet: HTTP 200, 52 elementos interativos, foco de teclado em A:Avisos reais, overflow 0px, erros de console 0; mobile: HTTP 200, 52 elementos interativos, foco de teclado em A:Avisos reais, overflow 0px, erros de console 0. Captura pós-correção: desktop: overflow 0px, erros de console 0; tablet: overflow 0px, erros de console 0; mobile: overflow 0px, erros de console 0. |
 | AUD-08 Arsenal aplicado | PASSA | Cadeia referência→decisão→evidência em `docs/DESIGN.md` (baseline A92–A106, WCAG 2.2 AA, material do domínio; dashboard genérico rejeitado com motivo). |
+
+## Correção 2026-12-19 (AUD-02)
+
+- HEAD base auditado: `55dbdab04f28e615f5d919d26ea070413e1c9772`.
+- Erro confirmado visualmente: no mobile, a grade geográfica do mapa tem 9 colunas de posição, mas a folha forçava 5 colunas em tela estreita. As colunas implícitas espremiam os blocos (Contagem com 16px de largura) e os botões de municípios vizinhos se sobrepunham.
+- Correção: em tela de até 900px o mapa empilha em fluxo de 4 colunas, e 3 colunas até 640px, mantendo a ordem norte-sul e oeste-leste, sem posição geográfica forçada. Acima de 900px a grade geográfica continua igual. A troca de tamanho de tela redesenha o mapa.
+- Os spans de índice apontados como cortados são texto só para leitor de tela (classe `sr-only`, 1px por 1px com recorte), comportamento legítimo e mantido.
+- Evidência depois, servindo a raiz localmente nos 3 tamanhos: overflow horizontal zero, console com zero erros, nenhuma sobreposição de botões do mapa e screenshot mobile do mapa olhado: blocos legíveis, sem sobreposição nem corte. O único par restante na asserção geométrica é o rodapé, onde o segundo link quebra em duas linhas e o retângulo unido encosta no primeiro; os retângulos por linha são disjuntos e o texto não se sobrepõe.
+- Regressão nomeada pelo erro: `tests/regressao-mapa-sobreposicao-2026-12-19.test.js`.

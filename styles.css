@@ -85,7 +85,8 @@ header{border-bottom:4px solid #9f1239}
 @media (max-width:900px){.mapa-grade,.mapa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))!important}}
 .mapa{grid-template-columns:repeat(9,minmax(0,1fr))!important}
 .mapa-bloco{min-width:0;overflow-wrap:anywhere}
-@media(max-width:900px){.mapa{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(max-width:900px){.mapa{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:640px){.mapa{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 table{display:block;max-width:100%;overflow-x:auto}
 section,article,main{max-width:100%;overflow-x:auto}
 *{min-width:0}
