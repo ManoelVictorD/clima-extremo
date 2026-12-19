@@ -4,6 +4,10 @@ Painel vivo de extremos em Minas Gerais — **calor e tempestade juntos, por mun
 
 **Demo ao vivo:** https://manoelvictord.github.io/clima-extremo/
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-regression/baseline-desktop.png)
+
 ## A dor
 
 Em 12/12/2026, Minas Gerais teve **16°C a 40°C no mesmo dia**, alerta vermelho de onda de calor no Norte até 14/12, Belo Horizonte a 32–34°C com pancada forte à tarde, acumulados acima de 60 mm no fim de semana e aviso de tempestade (20–30 mm/h, ventos de 40–60 km/h, granizo) a partir de 13/12. Os avisos vivem separados por tipo — ninguém vê o município nos **dois extremos ao mesmo tempo** para decidir hidratação, pausa de obra, rota e abrigo no mesmo mapa. Este painel junta as duas camadas.
