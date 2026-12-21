@@ -45,3 +45,22 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 - Os spans de índice apontados como cortados são texto só para leitor de tela (classe `sr-only`, 1px por 1px com recorte), comportamento legítimo e mantido.
 - Evidência depois, servindo a raiz localmente nos 3 tamanhos: overflow horizontal zero, console com zero erros, nenhuma sobreposição de botões do mapa e screenshot mobile do mapa olhado: blocos legíveis, sem sobreposição nem corte. O único par restante na asserção geométrica é o rodapé, onde o segundo link quebra em duas linhas e o retângulo unido encosta no primeiro; os retângulos por linha são disjuntos e o texto não se sobrepõe.
 - Regressão nomeada pelo erro: `tests/regressao-mapa-sobreposicao-2026-12-19.test.js`.
+
+## Auditoria especializada — 2026-12-21 (AUD-04, CLS)
+
+- Erro confirmado servindo a interface local (1440/768/390): CLS 0 / 0,423 / 0,058 — aviso de origem nascia vazio, skeleton era removido do fluxo e KPIs/mapa/gráfico/ranking/checklist nasciam pelo JS sem reserva, deslocando sumário e seções (re-medição pré-correção: 0,121 também em 1440).
+- Correção na mesma passada: aviso de origem pré-renderizado no HTML com o mesmo texto do JS, skeleton em overlay fixo e altura reservada de cada bloco que nasce, por largura, em `styles.css`. Identidade e interação preservadas.
+- Re-medição local pós-correção (1440/768/390, mesma rota): CLS 0,000 / 0,000 / 0,000, overflow horizontal 0, nenhum erro de console novo, screenshots nos 3 tamanhos olhados.
+- Regressão nomeada pelo erro: `tests/regressao-cls-sumario-2026-12-21.test.js`. Suíte: node --test local 71/71; CI do HEAD resultante é o gate final.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | Mantido (base 04:40 de 2026-12-21) | Sem mudança de identidade nesta correção |
+| AUD-02 Layout visual | Mantido (base 04:40 de 2026-12-21) | Screenshots 1440/768/390 pós-correção olhados, overflow 0 |
+| AUD-03 UX/navegação | Mantido (base 04:40 de 2026-12-21) | Interação inalterada |
+| AUD-04 Acessibilidade/performance | PASSA | CLS 0,000/0,000/0,000 pós-correção (antes 0 / 0,423 / 0,058), regressão `tests/regressao-cls-sumario-2026-12-21.test.js` |
+| AUD-05 Front-end/console | Mantido (base 04:40 de 2026-12-21) | Nenhum erro de console novo na re-medição |
+| AUD-06 Back-end/dados/segurança | Mantido (base 04:40 de 2026-12-21) | Sem mudança de contrato/dado |
+| AUD-07 Full-stack | Mantido (base 04:40 de 2026-12-21) | Fluxo principal inalterado |
+| AUD-08 Arsenal aplicado | Mantido (base 04:40 de 2026-12-21) | Correção segue a causa provada de CLS (reserva/pré-renderização) |
+| AUD-09 Cético independente | Mantido (base 04:40 de 2026-12-21) | Re-medição independente pós-correção contra o erro nomeado |

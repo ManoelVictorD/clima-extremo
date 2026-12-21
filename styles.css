@@ -99,3 +99,48 @@ section,article,main{max-width:100%;overflow-x:auto}
 @media (prefers-reduced-motion:reduce){.estado-carregando__skeleton{animation:none}}
 
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* CLS 2026-12-21 (AUD-04): aviso de origem vazio preenchido pelo JS,
+   skeleton removido do fluxo e blocos (KPIs, mapa, gráfico, ranking,
+   checklist) nascendo sem reserva deslocavam sumário e seções
+   (0,423 em 768). Correção: aviso pré-renderizado no HTML, skeleton em
+   overlay fixo (remover não desloca) e altura reservada de cada bloco
+   que nasce, medida no estado final em cada largura. */
+.estado-carregando{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:50;background:var(--painel);border:1px solid var(--linha);border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+#contexto-kpis{min-height:354px}
+#contexto-fonte{min-height:23px}
+.kpis-recorte{min-height:182px}
+#mapa-grade{min-height:734px}
+#mapa-detalhe{min-height:27px}
+#grafico-dual{min-height:326px}
+#grafico-detalhe{min-height:77px}
+#resumo-municipio{min-height:183px}
+#orientacao-hora{min-height:26px}
+#tabela-ranking{min-height:807px}
+#checklist-progresso{min-height:52px}
+#checklist{min-height:412px}
+#fontes-lista{min-height:67px}
+@media(max-width:900px){
+  #contexto-kpis{min-height:713px}
+  #contexto-fonte{min-height:45px}
+  .kpis-recorte{min-height:373px}
+  #mapa-grade{min-height:321px}
+  #grafico-dual{min-height:211px}
+  #grafico-detalhe{min-height:101px}
+  #resumo-municipio{min-height:296px}
+  #checklist{min-height:601px}
+  #fontes-lista{min-height:116px}
+}
+@media(max-width:640px){
+  #contexto-kpis{min-height:1192px}
+  #contexto-fonte{min-height:66px}
+  .kpis-recorte{min-height:660px}
+  #mapa-grade{min-height:422px}
+  #grafico-dual{min-height:106px}
+  #grafico-detalhe{min-height:201px}
+  #resumo-municipio{min-height:571px}
+  #orientacao-hora{min-height:75px}
+  #checklist-progresso{min-height:77px}
+  #checklist{min-height:1165px}
+  #fontes-lista{min-height:166px}
+}
