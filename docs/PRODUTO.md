@@ -1,4 +1,4 @@
-# Produto — Clima Extremo MG
+# Produto - Clima Extremo MG
 
 Painel vivo de extremos em MG: calor e tempestade juntos por município, avisos reais INMET/Defesa Civil de 12/12/2026 com fonte e data, mapa dual, linha do tempo de 72h e orientação prática. Série municipal de exemplo rotulada, pipeline pronto para dado oficial. Site estático, zero dependência de runtime.
 
@@ -74,7 +74,7 @@ funcional e disfuncional for aplicado a amostra real.
 | Ranking de quem sofreu os dois extremos juntos | Desempenho | Ordena a atenção para onde o dia foi pior dos dois lados |
 | Orientação prática gerada para a hora selecionada | Atrativa | Traduz índice em conduta de hidratação, pausa e abrigo |
 | Importação local de CSV oficial e exportação do recorte | Atrativa | Quem tem dado oficial troca o exemplo sem depender do autor |
-| Checklist de orientação com progresso na sessão | Indiferente para a maioria | Ajuda a cumprir, mas a leitura do mapa é o centro |
+| Checklist de orientação com progresso na sessão | Indiferente | Ajuda a cumprir, mas a leitura do mapa é o centro |
 | Notificação de alerta novo a partir do painel | Reversa | Painel de recorte histórico notificando como se fosse alerta vigente confunde com o canal oficial |
 
 Regra de lançamento: funcionalidade obrigatória incompleta reprova o
