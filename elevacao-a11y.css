@@ -19,8 +19,8 @@
   ::selection { background: Highlight; color: HighlightText; }
   .aviso-exemplo, .secao { border: 1px solid CanvasText; box-shadow: none; }
   .kpi { border: 1px solid CanvasText; }
-  .kpi-calor { border-top: 3px solid CanvasText; }
-  .kpi-tempestade { border-top: 3px dashed CanvasText; }
+  .kpi-calor { border-top: thick solid CanvasText; }
+  .kpi-tempestade { border-top: thick dashed CanvasText; }
   .sumario a { color: LinkText; text-decoration: underline; }
   .mapa-bloco { border: 1px solid CanvasText; }
   .fonte { color: CanvasText; }
