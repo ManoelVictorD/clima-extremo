@@ -27,6 +27,6 @@ test("orientacaoHora reage aos extremos",()=>{assert.match(orientacaoHora({tempe
 test("celulaCsv anti-fórmula",()=>{assert.equal(celulaCsv("=cmd"),"\"'=cmd\"");assert.equal(celulaCsv('a"b'),'"a""b"');});
 test("gerarCsv cabeçalho e linhas",()=>{const csv=gerarCsv(serie.slice(0,3));assert.match(csv,/^municipio;regiao;/);assert.equal(csv.trim().split("\n").length,4);});
 test("gerarJson enriquecido",()=>{const j=JSON.parse(gerarJson(serie.slice(0,2)));assert.equal(j.length,2);assert.ok("scoreCombinado"in j[0]);});
-test("normalizarTexto e formatarDecimal",()=>{assert.equal(normalizarTexto("Poços"),"pocos");assert.equal(formatarDecimal(33.46),"33,5");assert.equal(formatarDecimal(NaN),"—");});
+test("normalizarTexto e formatarDecimal",()=>{assert.equal(normalizarTexto("Poços"),"pocos");assert.equal(formatarDecimal(33.46),"33,5");assert.equal(formatarDecimal(NaN),"-");});
 test("orientações cobrem calor, tempestade e oficial",()=>{const f=new Set(ORIENTACOES.map(o=>o.frente));assert.ok(f.has("calor")&&f.has("tempestade")&&f.has("ambos"));assert.equal(ORIENTACOES.length,8);});
 test("municípios com posição única na grade",()=>{const pos=new Set(MUNICIPIOS_EXEMPLO.map(m=>`${m.x},${m.y}`));assert.equal(pos.size,MUNICIPIOS_EXEMPLO.length);});
