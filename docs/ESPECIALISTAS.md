@@ -69,3 +69,44 @@ N/A por superfície inexistente nomeada: shader/3D pesado, Kubernetes (kyverno),
 - release.yml: removido o fallback com sobrescrita de artefato
   publicado; release existente faz o workflow falhar.
 - ESP-17: gate Knip 6.57.0 no CI (npm run knip apos npm ci), knip.json com entry de scripts e testes; baseline 2026-12-22 sem arquivo, export ou dependencia morta; excecoes nomeadas: axe-core e pngjs carregados de forma dinamica por scripts/visual-qa.mjs, tests/carga.k6.js fora do Knip porque importa modulo do runtime k6, nao do npm.
+
+## Passada ESP-08 a ESP-14 de 2026-12-25 (baseline A175)
+
+HEAD base conferido ao vivo antes da aplicação:
+`850ab7e1afae5ba300db54844ee27cfae5653e46`. Produto: painel de calor e tempestade por município de Minas Gerais. N/A só por superfície
+inexistente nomeada na própria linha; nenhum repositório pulado.
+
+| Disciplina | Veredito | Decisão e evidência |
+|---|---|---|
+| ESP-08 | N/A | sem aplicativo desktop e sem shell.openExternal; é painel web estático |
+| ESP-09 | N/A | sem firmware, dispositivo ou produto IoT; lê avisos públicos já publicados |
+| ESP-10 | PASSA | seção de comando de incidente acrescentada em INCIDENT-RESPONSE.md |
+| ESP-11 | PASSA | serve local ganhou hostPermitido, originPermitida e caminho confinado com separador nesta passada, provados por teste com Host externo recusado; produção é estática no Pages, sem host virtual nem link absoluto gerado |
+| ESP-12 | PASSA | linha de base por ajuste registrada nesta seção e conferida contra index.html, src/analytics.mjs, src/pipeline.mjs e scripts/serve.mjs |
+| ESP-13 | PASSA | PRIVACY.md ganhou direitos do art. 18, canal, gratuidade e registro; CSV importado fica no navegador |
+| ESP-14 | PASSA | tests/tabela-decisao-esp14.test.js executa 8/8 colunas viáveis de orientacaoHora |
+
+Referências: ESP-08 Electron, abertura externa validada só para
+protocolo e destino nomeados. ESP-09 ETSI EN 303 645, item 5.2,
+política pública de divulgação de vulnerabilidade de IoT. ESP-10
+Google SRE Workbook, comando de incidente com papéis nomeados.
+ESP-11 OWASP WSTG-INPV-17, injeção no cabeçalho Host. ESP-12 NIST
+SSDF PW.9, configuração segura por padrão. ESP-13 LGPD art. 18,
+direitos do titular sem custo. ESP-14 ISTQB, item 4.2.3, tabela de
+decisão com cobertura medida pelas colunas viáveis.
+
+### Linha de base de configuração segura por padrão (ESP-12)
+
+Conferida contra o código neste HEAD. Ajuste que sair desta linha
+exige atualizar esta tabela na mesma passada.
+
+| Ajuste | Valor padrão neste produto | Por que é o padrão seguro |
+|---|---|---|
+| Rede e embutimento | CSP em index.html com connect-src 'none', form-action 'none' e upgrade-insecure-requests; meta referrer no-referrer | sem chamada de rede, sem formulário e sem vazar a página de origem |
+| Importação de CSV | pipeline limita o arquivo a 2000000 de caracteres e 50000 linhas | arquivo gigante é recusado antes do cálculo |
+| Índice dual | score de calor e de tempestade presos de 0 a 100, com entrada não finita devolvendo sem dado | número quebrado não vira alerta inventado |
+| Servidor local de conferência | scripts/serve.mjs passou nesta passada a aceitar só Host e Origin de loopback na porta do servidor e a confinar o caminho com separador | site externo não lê o projeto por DNS rebinding nem alcança diretório vizinho |
+
+### Tabela de decisão (ESP-14)
+
+orientacaoHora em src/analytics.mjs: condições calor extremo, calor alto, granizo presente, tempestade forte, tempestade moderada e nenhum extremo. Colunas viáveis exercidas: 8 de 8 (cada orientação isolada, calor extremo com granizo e tempestade forte juntos, calor alto com pancada moderada e hora sem extremo). Cobertura medida: 8/8 colunas executadas em tests/tabela-decisao-esp14.test.js, que também prova a trava de Host do serve local.
