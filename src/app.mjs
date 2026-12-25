@@ -19,7 +19,7 @@ let municipioFoco="Belo Horizonte";
 let tocando=null;
 
 function rotuloOrigem(){
-  return origemAtual==="exemplo"?ROTULO_EXEMPLO:"Dado IMPORTADO por você nesta sessão (CSV local) — confira a fonte e a data da coleta antes de citar.";
+  return origemAtual==="exemplo"?ROTULO_EXEMPLO:"Dado IMPORTADO por você nesta sessão (CSV local), confira a fonte e a data da coleta antes de citar.";
 }
 function preencherContexto(){
   const wrap=$("contexto-kpis");wrap.replaceChildren();
@@ -77,7 +77,7 @@ function renderizarMapa(){
     const bloco=el("button",`mapa-bloco ${n.classe}${l?.granizo?" granizo":""}${pos.nome===municipioFoco?" selecionado":""}`);
     bloco.type="button";
     if(!estreito){bloco.style.gridColumn=String(pos.x+1);bloco.style.gridRow=String(pos.y+1);}
-    const detalheAcessivel=el("span","sr-only",l?` — índice ${score} (${n.rotulo})${l.granizo?", com granizo":""}`:" — sem dado nesta hora");
+    const detalheAcessivel=el("span","sr-only",l?`, índice ${score} (${n.rotulo})${l.granizo?", com granizo":""}`:", sem dado nesta hora");
     bloco.append(el("span","nome",pos.nome),
       el("span","valor",l?`${formatarDecimal(l.temperaturaC,0)}°C · ${formatarDecimal(l.chuvaMmH,0)}mm/h`:"sem dado"),detalheAcessivel);
     bloco.addEventListener("click",()=>{
@@ -87,8 +87,8 @@ function renderizarMapa(){
     mapa.append(bloco);
   }
   const ag=agregadosHora(daHora);
-  $("kpi-tempmax").textContent=ag.tempMaxima===null?"—":`${formatarDecimal(ag.tempMaxima)}°C`;
-  $("kpi-chuvamax").textContent=ag.chuvaMaxima===null?"—":formatarDecimal(ag.chuvaMaxima);
+  $("kpi-tempmax").textContent=ag.tempMaxima===null?"-":`${formatarDecimal(ag.tempMaxima)}°C`;
+  $("kpi-chuvamax").textContent=ag.chuvaMaxima===null?"-":formatarDecimal(ag.chuvaMaxima);
   $("kpi-extremos").textContent=String(ag.extremos);
   $("kpi-granizo").textContent=String(ag.granizo);
   const rotulo=daHora[0]?.rotuloHora??linhas.find(l=>l.horaGlobal===horaAtual)?.rotuloHora??`hora ${horaAtual}`;
@@ -145,7 +145,7 @@ function renderizarGrafico(){
       ["Vento máximo",`${r.ventoMaximoKmh} km/h`],["Horas de granizo",String(r.horasGranizo)],
       ["Pior combinado",`${r.piorCombinado} (${nivel(r.piorCombinado).rotulo})`]];
     for(const[rotulo,valor]of itens){
-      const card=el("article","kpi");card.append(el("p","kpi-valor",valor),el("p","kpi-rotulo",`${rotulo} — ${r.municipio}`));
+      const card=el("article","kpi");card.append(el("p","kpi-valor",valor),el("p","kpi-rotulo",`${rotulo}, ${r.municipio}`));
       resumo.append(card);
     }
   }
@@ -184,7 +184,7 @@ function renderizarFontes(){
   const wrap=$("fontes-lista");wrap.replaceChildren();
   for(const fonte of[CONTEXTO_REAL[0].fonte,CONTEXTO_REAL[3].fonte]){
     const p=el("p");const a=el("a",null,fonte.nome);a.href=fonte.url;a.target="_blank";a.rel="noopener noreferrer";
-    p.append(a,document.createTextNode(` — avisos publicados em ${fonte.publicadoEm}, conferidos em ${fonte.verificadoEm}.`));
+    p.append(a,document.createTextNode(`, avisos publicados em ${fonte.publicadoEm}, conferidos em ${fonte.verificadoEm}.`));
     wrap.append(p);
   }
 }

@@ -6,14 +6,14 @@
 // 2. SERIE_EXEMPLO: horária por município, sintética determinística,
 // rotulada — não é medição nem previsão oficial. Pipeline pronto
 // para CSV real agregado INMET/Defesa Civil (docs/pipeline.md).
-export const FONTE_INMET={nome:"INMET — Instituto Nacional de Meteorologia (avisos)",publicadoEm:"12/12/2026",verificadoEm:"12/12/2026",url:"https://portal.inmet.gov.br/"};
+export const FONTE_INMET={nome:"INMET, Instituto Nacional de Meteorologia (avisos)",publicadoEm:"12/12/2026",verificadoEm:"12/12/2026",url:"https://portal.inmet.gov.br/"};
 export const FONTE_DEFESA_CIVIL={nome:"Defesa Civil de Minas Gerais (avisos)",publicadoEm:"12/12/2026",verificadoEm:"12/12/2026",url:"https://www.defesacivil.mg.gov.br/"};
 export const CONTEXTO_REAL=[
 {id:"amplitude-mg",rotulo:"Amplitude térmica em MG no mesmo dia",valor:40,exibicao:"16°C a 40°C",periodo:"12/12/2026",fonte:FONTE_INMET},
 {id:"alerta-vermelho",rotulo:"Alerta vermelho de onda de calor no Norte de Minas",valor:14,exibicao:"até seg. 14/12",periodo:"vigente em 12/12/2026 até 14/12/2026",fonte:FONTE_INMET},
-{id:"bh",rotulo:"Belo Horizonte: calor de dia, pancada forte à tarde",valor:34,exibicao:"32–34°C + pancada",periodo:"fim de semana 12–14/12/2026",fonte:FONTE_INMET},
-{id:"acumulado",rotulo:"Acumulados previstos em várias regiões (sáb–dom)",valor:60,exibicao:"acima de 60 mm",periodo:"13–14/12/2026",fonte:FONTE_DEFESA_CIVIL},
-{id:"tempestade",rotulo:"Aviso de tempestade: chuva, vento e granizo",valor:30,exibicao:"20–30 mm/h · 40–60 km/h · granizo",periodo:"a partir de 13/12/2026",fonte:FONTE_DEFESA_CIVIL}];
+{id:"bh",rotulo:"Belo Horizonte: calor de dia, pancada forte à tarde",valor:34,exibicao:"32 a 34°C + pancada",periodo:"fim de semana 12 a 14/12/2026",fonte:FONTE_INMET},
+{id:"acumulado",rotulo:"Acumulados previstos em várias regiões (sáb a dom)",valor:60,exibicao:"acima de 60 mm",periodo:"13 a 14/12/2026",fonte:FONTE_DEFESA_CIVIL},
+{id:"tempestade",rotulo:"Aviso de tempestade: chuva, vento e granizo",valor:30,exibicao:"20 a 30 mm/h · 40 a 60 km/h · granizo",periodo:"a partir de 13/12/2026",fonte:FONTE_DEFESA_CIVIL}];
 // Nome/região reais; valores sintéticos. x/y grade aproximada de MG.
 export const MUNICIPIOS_EXEMPLO=[
 {municipio:"Januária",regiao:"Norte de Minas",perfil:"norte-quente",x:3,y:0},
@@ -36,9 +36,9 @@ const PERFIS={"norte-quente":{maxima:39.5,minima:24,chuvaPico:2,ventoBase:14,umi
 function ruido(s){let h=s>>>0;h=Math.imul(h^(h>>>16),2246822507);h=Math.imul(h^(h>>>13),3266489909);h^=h>>>16;return(h>>>0)/4294967295;}
 const r1=v=>Math.round(v*10)/10;
 export function gerarSerieExemplo(){const linhas=[];MUNICIPIOS_EXEMPLO.forEach((m,idx)=>{const p=PERFIS[m.perfil];for(let hg=0;hg<72;hg++){const dia=Math.floor(hg/24),hora=hg%24,n=ruido(idx*1000+hg);const ajuste=[0,-1.5,-3][dia];const curva=Math.pow(0.5-0.5*Math.cos(((hora-5)/24)*2*Math.PI),1.15);let temp=p.minima+(p.maxima+ajuste-p.minima)*curva+(n-0.5)*1.2;const fator=[0.75,1,0.45][dia];const d=(hora-18)/2.1;const pulso=Math.exp(-d*d);const chuva=Math.max(0,p.chuvaPico*fator*pulso*(0.65+0.7*ruido(idx*77+hg*3)));if(chuva>4)temp-=Math.min(5,chuva/6);const vento=Math.max(2,p.ventoBase*(0.55+0.9*pulso*fator)+(n-0.5)*8);const granizo=chuva>=16&&vento>=33&&ruido(idx*31+hg)>0.45?1:0;const umidade=Math.min(96,Math.max(18,p.umidade+pulso*30-curva*18+(n-0.5)*6));linhas.push({municipio:m.municipio,regiao:m.regiao,dia,hora,horaGlobal:hg,rotuloHora:`${["sáb 13/12","dom 14/12","seg 15/12"][dia]} ${String(hora).padStart(2,"0")}h`,temperaturaC:r1(temp),umidadePct:Math.round(umidade),chuvaMmH:r1(chuva),ventoKmh:Math.round(vento),granizo,origem:"exemplo"});}});return linhas;}
-export const ROTULO_EXEMPLO="Série por município de EXEMPLO (sintética, determinística) — não é medição nem previsão oficial. Avisos reais: cartões INMET/Defesa Civil acima. Importe CSV agregado da fonte oficial para dado real nesta tela.";
+export const ROTULO_EXEMPLO="Série por município de EXEMPLO (sintética, determinística), não é medição nem previsão oficial. Avisos reais: cartões INMET/Defesa Civil acima. Importe CSV agregado da fonte oficial para dado real nesta tela.";
 export const ORIENTACOES=[
-{id:"hidratacao",frente:"calor",titulo:"Água antes da sede",acao:"Beber água ao longo do dia; idosos, crianças e trabalho ao ar livre: pausas na sombra no pico 11h–16h."},
+{id:"hidratacao",frente:"calor",titulo:"Água antes da sede",acao:"Beber água ao longo do dia; idosos, crianças e trabalho ao ar livre: pausas na sombra no pico 11h a 16h."},
 {id:"esforco",frente:"calor",titulo:"Esforço fora do pico",acao:"Obra, entrega e esporte no início da manhã ou fim da tarde; tontura, náusea ou confusão pedem atendimento imediato."},
 {id:"casa",frente:"calor",titulo:"Casa fresca",acao:"Cortinas do lado do sol fechadas, ventilar à noite; nunca criança ou animal em carro fechado, nem por minutos."},
 {id:"alagamento",frente:"tempestade",titulo:"Nunca atravessar água na rua",acao:"30 cm de água corrente derrubam pessoa e arrastam carro. Desviar de alagamentos; não parar sob árvores."},

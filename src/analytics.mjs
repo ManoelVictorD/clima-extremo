@@ -3,8 +3,8 @@
 // calor 0–100 a partir da sensação térmica; tempestade 0–100 de
 // chuva+vento+granizo; combinado = maior dos dois + bônus de
 // simultaneidade (os dois extremos juntos são o ponto do painel).
-export function formatarNumero(v){if(!Number.isFinite(v))return"—";return new Intl.NumberFormat("pt-BR",{maximumFractionDigits:0}).format(v);}
-export function formatarDecimal(v,casas=1){if(!Number.isFinite(v))return"—";return new Intl.NumberFormat("pt-BR",{minimumFractionDigits:casas,maximumFractionDigits:casas}).format(v);}
+export function formatarNumero(v){if(!Number.isFinite(v))return"-";return new Intl.NumberFormat("pt-BR",{maximumFractionDigits:0}).format(v);}
+export function formatarDecimal(v,casas=1){if(!Number.isFinite(v))return"-";return new Intl.NumberFormat("pt-BR",{minimumFractionDigits:casas,maximumFractionDigits:casas}).format(v);}
 export function normalizarTexto(t){return String(t??"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();}
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 // Sensação térmica (índice de calor, fórmula de Rothfusz em °F,
@@ -100,7 +100,7 @@ export function orientacaoHora(l){
   if(e.granizo)dicas.push("Granizo: veículo sob cobertura firme e longe de janelas.");
   if(e.scoreTempestade>=75)dicas.push("Tempestade forte: não atravessar alagamento, longe de árvores e fios.");
   else if(e.scoreTempestade>=50)dicas.push("Pancada forte: recolher objetos soltos e evitar pontos de alagamento.");
-  if(!dicas.length)dicas.push("Sem extremo nesta hora no recorte — seguir acompanhando o aviso oficial vigente.");
+  if(!dicas.length)dicas.push("Sem extremo nesta hora no recorte, seguir acompanhando o aviso oficial vigente.");
   return dicas;
 }
 export function celulaCsv(valor){let t=String(valor??"");if(/^[=+\-@\t\r]/.test(t))t=`'${t}`;return`"${t.replaceAll('"','""')}"`;}

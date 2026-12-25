@@ -33,11 +33,11 @@ export function parseCsvClima(texto,origem="importado"){
     if(!regiao||regiao.length>80)return rejeita("região vazia ou longa demais");
     if(/[<>]/.test(municipio)||/[<>]/.test(regiao))return rejeita("município/região com caracteres inválidos");
     const hg=numero(hgT),temp=numero(tempT),umid=numero(umidT),chuva=numero(chuvaT),vento=numero(ventoT);
-    if(hg===null||!Number.isInteger(hg)||hg<0||hg>71)return rejeita("hora_global fora de 0–71");
-    if(temp===null||temp<-10||temp>55)return rejeita("temperatura_c fora de -10–55");
-    if(umid===null||umid<0||umid>100)return rejeita("umidade_pct fora de 0–100");
-    if(chuva===null||chuva<0||chuva>300)return rejeita("chuva_mm_h fora de 0–300");
-    if(vento===null||vento<0||vento>250)return rejeita("vento_kmh fora de 0–250");
+    if(hg===null||!Number.isInteger(hg)||hg<0||hg>71)return rejeita("hora_global fora de 0 a 71");
+    if(temp===null||temp<-10||temp>55)return rejeita("temperatura_c fora de -10 a 55");
+    if(umid===null||umid<0||umid>100)return rejeita("umidade_pct fora de 0 a 100");
+    if(chuva===null||chuva<0||chuva>300)return rejeita("chuva_mm_h fora de 0 a 300");
+    if(vento===null||vento<0||vento>250)return rejeita("vento_kmh fora de 0 a 250");
     if(!["0","1","sim","nao","não"].includes(granizoT.toLowerCase()))return rejeita("granizo deve ser 0/1");
     const chave=`${municipio.toLowerCase()}|${hg}`;
     if(vistos.has(chave))return rejeita("duplicata município/hora_global");

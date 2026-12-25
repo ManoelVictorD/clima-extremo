@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clima Extremo MG — calor de 40°C e tempestade com granizo no mesmo mapa, por município</title>
+  <title>Clima Extremo MG: calor de 40°C e tempestade com granizo no mesmo mapa, por município</title>
   <meta name="description" content="Painel vivo de extremos em Minas Gerais: camada de calor e camada de tempestade juntas por município, avisos reais INMET/Defesa Civil de 12/12/2026 com fonte e data, linha do tempo do fim de semana e orientação prática. Série municipal de exemplo rotulada, pipeline pronto para dado oficial.">
   <!-- CSP via meta (Pages sem header). Sem frame-ancestors: só vale por
        header e geraria mensagem no console (A39); frame-buster no app. -->
@@ -23,8 +23,8 @@
     <div class="hero-interno">
       <p class="edicao">Sala de crise · Minas Gerais · avisos reais de 12/12/2026 · fonte e data em cada número</p>
       <h1>Clima <span class="titulo-calor">Extremo</span> <span class="titulo-tempestade">MG</span></h1>
-      <p class="subtitulo">O mesmo fim de semana teve <strong>40°C e alerta vermelho de calor</strong> no Norte e <strong>tempestade com granizo</strong> no centro e no leste. Os avisos vivem separados — aqui os dois extremos aparecem <strong>juntos, por município</strong>, numa linha do tempo de 72 horas: hidratação e pausa de obra de dia, rota e abrigo à tarde.</p>
-      <p class="aviso-exemplo" id="aviso-origem" role="note">Série por município de EXEMPLO (sintética, determinística) — não é medição nem previsão oficial. Avisos reais: cartões INMET/Defesa Civil acima. Importe CSV agregado da fonte oficial para dado real nesta tela.</p>
+      <p class="subtitulo">O mesmo fim de semana teve <strong>40°C e alerta vermelho de calor</strong> no Norte e <strong>tempestade com granizo</strong> no centro e no leste. Os avisos vivem separados, aqui os dois extremos aparecem <strong>juntos, por município</strong>, numa linha do tempo de 72 horas: hidratação e pausa de obra de dia, rota e abrigo à tarde.</p>
+      <p class="aviso-exemplo" id="aviso-origem" role="note">Série por município de EXEMPLO (sintética, determinística), não é medição nem previsão oficial. Avisos reais: cartões INMET/Defesa Civil acima. Importe CSV agregado da fonte oficial para dado real nesta tela.</p>
       <nav class="sumario" aria-label="Sumário">
         <a href="#avisos">Avisos reais</a><a href="#painel">Mapa dual</a><a href="#municipio">Município em foco</a><a href="#ranking">Ranking dual</a><a href="#orientacao">Orientação</a><a href="#dados">Dados e pipeline</a>
       </nav>
@@ -34,13 +34,13 @@
 <div data-estado="carregando" class="estado-carregando" role="status" aria-live="polite"><span class="estado-carregando__skeleton" aria-hidden="true"></span>Carregando…</div>
     <section id="avisos" class="secao">
       <h2>1 · Os avisos reais, com fonte</h2>
-      <p class="lede">Estes são os avisos INMET/Defesa Civil divulgados em 12/12/2026 para o fim de semana. Cada cartão carrega período e link oficial de conferência — é o chão de realidade do painel abaixo.</p>
+      <p class="lede">Estes são os avisos INMET/Defesa Civil divulgados em 12/12/2026 para o fim de semana. Cada cartão carrega período e link oficial de conferência, é o chão de realidade do painel abaixo.</p>
       <div class="kpis" id="contexto-kpis"></div>
       <p class="fonte" id="contexto-fonte"></p>
     </section>
     <section id="painel" class="secao">
       <h2>2 · Mapa dual: calor × tempestade, hora a hora</h2>
-      <p class="lede">Arraste a linha do tempo do fim de semana e troque a camada. Cada bloco é um município na posição aproximada de MG, colorido pelo índice da camada — o índice é leitura deste painel (método na seção 6), não classificação oficial do INMET.</p>
+      <p class="lede">Arraste a linha do tempo do fim de semana e troque a camada. Cada bloco é um município na posição aproximada de MG, colorido pelo índice da camada, o índice é leitura deste painel (método na seção 6), não classificação oficial do INMET.</p>
       <div class="filtros">
         <div class="campo"><label for="filtro-regiao">Região</label><select id="filtro-regiao"></select></div>
         <div class="campo"><label for="filtro-municipio">Município em foco</label><select id="filtro-municipio"></select></div>
@@ -49,7 +49,7 @@
         <div class="campo campo-busca"><label for="filtro-busca">Buscar município ou região</label><input id="filtro-busca" type="search" placeholder="Ex.: Montes Claros, Zona da Mata…" autocomplete="off"></div>
       </div>
       <div class="timeline">
-        <label for="linha-tempo">Linha do tempo do fim de semana: <strong id="rotulo-hora">—</strong></label>
+        <label for="linha-tempo">Linha do tempo do fim de semana: <strong id="rotulo-hora">-</strong></label>
         <input id="linha-tempo" type="range" min="0" max="71" step="1" value="39">
         <div class="timeline-marcas" aria-hidden="true"><span>sáb 13/12 00h</span><span>dom 14/12</span><span>seg 15/12 23h</span></div>
         <div class="timeline-botoes">
@@ -59,10 +59,10 @@
         </div>
       </div>
       <div class="kpis kpis-recorte">
-        <article class="kpi kpi-calor"><p class="kpi-valor" id="kpi-tempmax">—</p><p class="kpi-rotulo">maior temperatura na hora (recorte)</p><p class="fonte" data-origem></p></article>
-        <article class="kpi kpi-tempestade"><p class="kpi-valor" id="kpi-chuvamax">—</p><p class="kpi-rotulo">maior chuva na hora (mm/h)</p><p class="fonte" data-origem></p></article>
-        <article class="kpi"><p class="kpi-valor" id="kpi-extremos">—</p><p class="kpi-rotulo">municípios em nível extremo na hora</p><p class="fonte" data-origem></p></article>
-        <article class="kpi"><p class="kpi-valor" id="kpi-granizo">—</p><p class="kpi-rotulo">municípios com granizo na hora</p><p class="fonte" data-origem></p></article>
+        <article class="kpi kpi-calor"><p class="kpi-valor" id="kpi-tempmax">-</p><p class="kpi-rotulo">maior temperatura na hora (recorte)</p><p class="fonte" data-origem></p></article>
+        <article class="kpi kpi-tempestade"><p class="kpi-valor" id="kpi-chuvamax">-</p><p class="kpi-rotulo">maior chuva na hora (mm/h)</p><p class="fonte" data-origem></p></article>
+        <article class="kpi"><p class="kpi-valor" id="kpi-extremos">-</p><p class="kpi-rotulo">municípios em nível extremo na hora</p><p class="fonte" data-origem></p></article>
+        <article class="kpi"><p class="kpi-valor" id="kpi-granizo">-</p><p class="kpi-rotulo">municípios com granizo na hora</p><p class="fonte" data-origem></p></article>
       </div>
       <div id="mapa-grade" class="mapa" role="group" aria-label="Mapa de grade dos municípios de Minas Gerais"></div>
       <p class="legenda"><span class="amostra baixo"></span> baixo <span class="amostra atencao"></span> atenção <span class="amostra alto"></span> alto <span class="amostra extremo"></span> extremo <span class="amostra sem-dado"></span> sem dado · borda branca = granizo na hora</p>
@@ -83,20 +83,20 @@
       <div class="tabela-wrap" tabindex="0" role="region" aria-label="Tabela de ranking rolável"><table id="tabela-ranking" tabindex="0">
         <thead><tr><th>Município</th><th>Região</th><th>Máxima</th><th>Sensação máx.</th><th>Chuva acum.</th><th>Pico mm/h</th><th>Vento máx.</th><th>Granizo</th><th>Calor</th><th>Tempestade</th><th>Combinado</th></tr></thead>
         <tbody></tbody></table></div>
-      <p class="nota">Índices 0–100 deste painel (método na seção 6). Série de exemplo rotulada — ranking de exemplo não é ranking oficial de impacto.</p>
+      <p class="nota">Índices 0 a 100 deste painel (método na seção 6). Série de exemplo rotulada, ranking de exemplo não é ranking oficial de impacto.</p>
     </section>
     <section id="orientacao" class="secao">
       <h2>5 · Orientação prática: os dois lados do dia</h2>
       <p class="lede">Calor de dia, tempestade à tarde: a rotina muda nos dois turnos. Marque o que já está pronto; o progresso fica só nesta página.</p>
       <p class="detalhe" id="checklist-progresso" aria-live="polite"></p>
       <ul id="checklist" class="checklist"></ul>
-      <p class="nota">Orientação geral de prevenção. Quem emite alerta é o INMET e a Defesa Civil — em emergência, 193 (Bombeiros) ou 199 (Defesa Civil).</p>
+      <p class="nota">Orientação geral de prevenção. Quem emite alerta é o INMET e a Defesa Civil, em emergência, 193 (Bombeiros) ou 199 (Defesa Civil).</p>
     </section>
     <section id="dados" class="secao">
       <h2>6 · Método, fontes e pipeline para o dado oficial</h2>
       <div id="fontes-lista"></div>
       <h3>Método do índice dual (transparente, não oficial)</h3>
-      <p><strong>Calor 0–100:</strong> sensação térmica (fórmula de Rothfusz) de 27°C (0) a 41°C (100). <strong>Tempestade 0–100:</strong> chuva até 30 mm/h vale 55, vento de 20 a 60 km/h vale 30, granizo vale 15 — os tetos são os do aviso real de 12/12. <strong>Combinado:</strong> o maior dos dois + 15% do menor (bônus de simultaneidade). Não é classificação do INMET nem da Defesa Civil; serve para enxergar os dois extremos juntos.</p>
+      <p><strong>Calor 0 a 100:</strong> sensação térmica (fórmula de Rothfusz) de 27°C (0) a 41°C (100). <strong>Tempestade 0 a 100:</strong> chuva até 30 mm/h vale 55, vento de 20 a 60 km/h vale 30, granizo vale 15, os tetos são os do aviso real de 12/12. <strong>Combinado:</strong> o maior dos dois + 15% do menor (bônus de simultaneidade). Não é classificação do INMET nem da Defesa Civil; serve para enxergar os dois extremos juntos.</p>
       <h3>Usar dado real nesta tela</h3>
       <p>Importe um CSV <code>municipio;regiao;hora_global;temperatura_c;umidade_pct;chuva_mm_h;vento_kmh;granizo</code> agregado da fonte oficial (estações/avisos INMET, Defesa Civil). Leitura <strong>local, no navegador</strong>: nada sai da página. Linhas inválidas são rejeitadas e contadas. Coleta passo a passo em <code>docs/pipeline.md</code>; <code>scripts/ingest.mjs</code> valida fora do navegador.</p>
       <div class="filtros">
@@ -109,8 +109,8 @@
     </section>
   </main>
   <footer class="rodape">
-    <p><strong>Clima Extremo MG</strong> — painel público, código aberto (MIT), custo zero, sem coleta de dados: esta página não envia nada para servidor nenhum.</p>
-    <p>Segurança da informação, LGPD, IA Aplicada, Dados, Cloud e Cybersecurity sem complicar — projeto de portfólio de Manoel Victor Duarte.</p>
+    <p><strong>Clima Extremo MG</strong>, painel público, código aberto (MIT), custo zero, sem coleta de dados: esta página não envia nada para servidor nenhum.</p>
+    <p>Segurança da informação, LGPD, IA Aplicada, Dados, Cloud e Cybersecurity sem complicar, projeto de portfólio de Manoel Victor Duarte.</p>
     <p><a href="https://github.com/ManoelVictorD/clima-extremo">Código-fonte e dados no GitHub</a> · <a href="data/serie-exemplo.csv">CSV da série de exemplo</a></p>
   </footer>
   <script type="module" src="src/app.mjs"></script>
