@@ -25,25 +25,36 @@ tempo registrados no relatório da auditoria). Próximo: até 2027-03-14.
 
 ## Comando de incidente (ESP-10, 2026-12-25)
 
-Referência: Google SRE Workbook, capítulo de gestão de incidentes.
-Vale para o incidente típico deste produto: aviso oficial desatualizado apresentado como vigente, série de exemplo confundida com medição, CSV importado gerando orientação errada ou site adulterado.
+Este painel junta calor e tempestade por município de Minas
+Gerais, com mapa hora a hora e orientação prática para os dois
+lados do dia. Incidente é orientação errada para a hora errada:
+mandar sair no pico de calor, esconder tempestade prevista ou
+mostrar número sem fonte e data como se fosse atual.
 
-| Papel | Quem assume | Responsabilidade neste produto |
-|---|---|---|
-| Comandante do incidente | Manoel Victor Duarte, mantenedor | Abre o incidente, classifica a gravidade, decide conter, corrigir ou tirar do ar e declara o encerramento |
-| Operações | Manoel Victor Duarte, em turno separado do comando | Executa a contenção e a correção, roda os testes e confere o resultado ao vivo |
-| Comunicação | Manoel Victor Duarte, em turno separado da operação | Avisa quem usa pelo canal do SECURITY.md e pelo registro público do repositório, dizendo o que houve, o que já foi feito e o que a pessoa deve fazer |
+Canais de alerta: uptime do Pages, relato pelo canal do
+`SECURITY.md` e conferência de frescor do pipeline em
+`src/pipeline.mjs`. O sinal que declara é a orientação exibida
+divergir da calculada por `orientacaoHora` para aquele município e
+horário, ou aviso oficial vigente não aparecer no painel. Um
+município com orientação invertida já abre o comando, porque a
+decisão de quem lê é imediata.
 
-Como é uma pessoa só, os três papéis nunca são exercidos ao mesmo
-tempo: primeiro o comando decide e registra, depois a operação
-executa, depois a comunicação avisa. Se outra pessoa entrar no
-projeto, cada papel passa a ter nome próprio nesta tabela antes de
-qualquer incidente.
+Papéis nomeados, um de cada vez com Manoel Victor Duarte:
 
-Documento vivo do estado: enquanto o incidente estiver aberto, o
-comandante mantém uma única nota datada no repositório, com hora de
-abertura, fato confirmado na fonte, gravidade, decisão tomada,
-próxima ação e hora da próxima atualização. Alerta de ferramenta não
-abre incidente sozinho: o fato é confirmado na fonte antes de
-qualquer comunicação. O encerramento exige correção publicada,
-conferência ao vivo e registro de causa e prevenção nova, se houver.
+- Comandante: decide tirar o painel do ar, congelar a orientação
+  com aviso de conferência na fonte oficial ou corrigir no ar.
+- Operações: corrige pipeline e regra de orientação, roda os
+  testes incluindo a trava de Host do serve local e republica.
+- Comunicação: avisa no repositório e na página qual município e
+  horário estavam errados e aponta a fonte oficial para conferir
+  enquanto durar a correção.
+
+O CSV importado fica no navegador de quem usa, então não há base
+para vazar nem restaurar. A reversão volta `data/` e a página ao
+último estado com fonte e data conferidas, republicando no Pages;
+número sem procedência não volta ao ar.
+
+Estado vivo em nota datada única no repositório: fato confirmado
+contra a fonte oficial, decisão, próxima ação e hora da próxima
+atualização. Encerra com painel ao vivo batendo com a fonte e
+orientação conferida hora a hora no município do defeito.
