@@ -110,3 +110,27 @@ exige atualizar esta tabela na mesma passada.
 ### Tabela de decisão (ESP-14)
 
 orientacaoHora em src/analytics.mjs: condições calor extremo, calor alto, granizo presente, tempestade forte, tempestade moderada e nenhum extremo. Colunas viáveis exercidas: 8 de 8 (cada orientação isolada, calor extremo com granizo e tempestade forte juntos, calor alto com pancada moderada e hora sem extremo). Cobertura medida: 8/8 colunas executadas em tests/tabela-decisao-esp14.test.js, que também prova a trava de Host do serve local.
+
+## ESP-15 a ESP-21 (2026-12-27)
+
+- ESP-15 N/A: calor e granizo aparecem em mapa vetorial e texto por
+  município. Sem imagem de conteúdo em raster na página, não há
+  largura candidata para `srcset`; o mapa responde pelo desenho.
+- ESP-16 PASSA: página única com título descritivo no `index.html`,
+  nomeando o calor de 40 graus e a tempestade com granizo no mesmo
+  mapa, por município. Quem chega sabe o que vai ver.
+- ESP-17 PASSA: varredura de captura vazia ou silenciosa executada
+  no código todo, incluindo `scripts/`. Nenhuma captura vazia restou;
+  as só com comentário já diziam o motivo no lugar, cache ausente e
+  próximo nome de navegador na busca da QA.
+- ESP-18 PASSA, criado nesta passada: `.env.example` lista as
+  variáveis de navegador da QA e `ESP14_ROOT`, opcionais e sem valor
+  real. O mapa em si não lê nenhuma.
+- ESP-19 PASSA, já existia e foi conferido linha a linha:
+  `dependency-review` em pull request no `ci.yml`, action por SHA
+  completo e `fail-on-severity: high`.
+- ESP-20 PASSA: `docs/SLO.md` ganhou o critério de chamar pessoa
+  para página fora do ar confirmada ou dado extremo sumindo do mapa.
+- ESP-21 N/A: o extremo exibido é leitura e regra sobre dado
+  meteorológico por município, sem treino de modelo. Sem os dois
+  lados, treino e serviço, a validação de esquema não tem superfície.
