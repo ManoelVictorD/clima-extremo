@@ -1,16 +1,16 @@
 {
-  "budgetBytes": 78449,
-  "measuredBytes": 62759,
-  "measuredAt": "2026-12-19",
-  "measuredHead": "6045960a27b311588226936760136526e256ba34",
+  "budgetBytes": 98307,
+  "measuredBytes": 78645,
+  "measuredAt": "2026-12-28",
+  "measuredHead": "d617021b6444f32b52569ef1c7440f003a75c87d",
   "factor": 1.25,
   "directories": [
     "docs",
     "src"
   ],
   "perDirectoryBytes": {
-    "docs": 29762,
-    "src": 32997
+    "docs": 45680,
+    "src": 32965
   },
-  "note": "Ratchet A86/F65: budgetBytes = measuredBytes (soma dos bytes de src/, docs/, web/ e public/ existentes na árvore do HEAD medido) x 1,25, arredondado para cima. Só sobe com medição nova registrada aqui; nunca abaixo do que já foi alcançado."
+  "note": "Ratchet A86/F65: budgetBytes = measuredBytes (soma dos bytes de src/, docs/, web/ e public/ existentes na árvore do HEAD medido) x 1,25, arredondado para cima. Só sobe com medição nova registrada aqui; nunca abaixo do que já foi alcançado. Remedição de 28/12/2026 na correção da varredura semanal: a nota em docs/ESPECIALISTAS.md passou 196 bytes do budget de 19/12, com docs/ crescido pelas notas de auditoria desde a medição anterior; medido de novo na árvore do HEAD d617021 e budget recalculado pela mesma fórmula."
 }
