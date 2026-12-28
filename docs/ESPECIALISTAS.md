@@ -134,3 +134,4 @@ orientacaoHora em src/analytics.mjs: condições calor extremo, calor alto, gran
 - ESP-21 N/A: o extremo exibido é leitura e regra sobre dado
   meteorológico por município, sem treino de modelo. Sem os dois
   lados, treino e serviço, a validação de esquema não tem superfície.
+- Correção da varredura semanal de 28/12/2026 (frente B): clichê de padrão de IA retirado do rodapé da página e do README, trocado por texto do domínio de calor e tempestade por município; detector de sinais de padrão de IA rerodado onde aplicável, design e conteúdo aprovado preservados.
